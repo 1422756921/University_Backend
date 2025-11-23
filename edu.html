@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>移动大学录取通知书生成系统</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="css/noto-sans-sc-local.css" rel="stylesheet">
+    <script src="js/qrcode.min.js"></script>
+    <style>
+        /* 覆盖原有样式，添加科技感设计 */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* 动态粒子背景 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 网格背景 */
+        .grid {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* 扫描线动画 */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 255, 0.03) 51%,
+                transparent 52%
+            );
+            background-size: 100% 4px;
+            animation: scanlines 8s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        @keyframes scanlines {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 10px;
+            }
+        }
+        
+        /* 容器样式 */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100vh - 40px);
+            box-sizing: border-box;
+        }
+        
+        /* 覆盖原有样式，添加科技感设计 */
+        .header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 
+                        0 0 30px rgba(0, 255, 255, 0.1) inset,
+                        0 0 60px rgba(0, 255, 255, 0.05) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            z-index: -1;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        .university-info h1 {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            position: relative;
+        }
+        
+        .university-info h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+            animation: scanLine 3s infinite;
+        }
+        
+        @keyframes scanLine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .english-name, .website {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .logo {
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .nav-link {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 150, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 
+                        0 0 30px rgba(0, 255, 255, 0.3) inset;
+            transform: translateY(-2px);
+        }
+        
+        /* 主要内容区域样式 */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .form-section, .preview-section {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 
+                        0 0 30px rgba(0, 255, 255, 0.1) inset,
+                        0 0 60px rgba(0, 255, 255, 0.05) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-section::before, .preview-section::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            z-index: -1;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        .form-section h2, .preview-section h2 {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            position: relative;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .form-section h2::after, .preview-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+        }
+        
+        .form-group label {
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+        
+        .form-group label::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
+            transition: width 0.3s ease;
+        }
+        
+        .form-group:hover label::after {
+            width: 100%;
+        }
+        
+        .form-group input, .form-group select {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: rgba(0, 255, 255, 0.7);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), 
+                        0 0 30px rgba(0, 255, 255, 0.1) inset;
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: 1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2) 0%, rgba(0, 150, 255, 0.2) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.3) 0%, rgba(0, 150, 255, 0.3) 100%);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5), 
+                        0 0 30px rgba(0, 255, 255, 0.3) inset;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 150, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2) 0%, rgba(0, 150, 255, 0.2) 100%);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 
+                        0 0 25px rgba(0, 255, 255, 0.2) inset;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.2) 0%, rgba(46, 213, 115, 0.1) 100%);
+            border: 1px solid rgba(46, 213, 115, 0.5);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(46, 213, 115, 0.3);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.3) 0%, rgba(46, 213, 115, 0.2) 100%);
+            box-shadow: 0 0 25px rgba(46, 213, 115, 0.5), 
+                        0 0 30px rgba(46, 213, 115, 0.3) inset;
+            transform: translateY(-2px);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.2) 0%, rgba(0, 123, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 123, 255, 0.5);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-info:hover {
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.3) 0%, rgba(0, 123, 255, 0.2) 100%);
+            box-shadow: 0 0 25px rgba(0, 123, 255, 0.5), 
+                        0 0 30px rgba(0, 123, 255, 0.3) inset;
+            transform: translateY(-2px);
+        }
+        
+        /* 录取通知书表单双列布局 */
+        .form-section {
+            background: rgba(15, 23, 42, 0.7) !important;
+            backdrop-filter: blur(10px) !important;
+            border-radius: 15px !important;
+            padding: 30px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+            border: 1px solid rgba(0, 255, 255, 0.2) !important;
+            width: 100% !important;
+            max-width: none !important;
+        }
+        
+        .admission-form {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 30px !important;
+            width: 100% !important;
+        }
+        
+        .form-group {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+        }
+        
+        .form-actions {
+            grid-column: 1 / -1 !important;
+            display: flex !important;
+            justify-content: center !important;
+            gap: 20px !important;
+            margin-top: 10px !important;
+        }
+        
+        /* 录取通知书预览优雅样式 */
+        .admission-letter {
+            background: #ffffff;
+            border: 3px solid #8B4513;
+            border-radius: 8px;
+            width: 1180px; /* A4纸宽度减去边距 */
+            min-height: 1694px; /* A4纸高度减去边距 */
+            max-width: 1180px; /* 确保不超过最大宽度 */
+            box-sizing: border-box;
+            margin: 0 auto; /* 居中显示 */
+            box-shadow: 0 8px 32px rgba(139, 69, 19, 0.15), 
+                        0 0 0 1px rgba(139, 69, 19, 0.05),
+                        0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            margin: 20px 0;
+            padding: 0;
+        }
+        
+        .admission-letter::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .admission-letter::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        
+        .letter-header {
+            border-bottom: 2px solid #8B4513;
+            padding-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            grid-column: 1 / -1;
+        }
+        
+        .letter-header::after {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: #8B4513;
+            padding: 0 15px;
+            font-size: 0.9rem;
+            z-index: 3;
+        }
+        
+        .letter-title {
+            color: #8B4513;
+            text-shadow: none;
+            font-weight: 700;
+        }
+        
+        .letter-subtitle {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .student-info {
+            background: #FAF6F0;
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            border-left: 4px solid #8B4513;
+            box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+            position: relative;
+            z-index: 5;
+            overflow: visible; /* 确保装饰框不被裁剪 */
+        }
+        
+        .student-info::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 20px;
+            height: 20px;
+            border-top: 2px solid #8B4513;
+            border-left: 2px solid #8B4513;
+            background: transparent;
+            z-index: 10;
+        }
+        
+        .student-info::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid #8B4513;
+            border-right: 2px solid #8B4513;
+            background: transparent;
+            z-index: 10;
+        }
+        
+        .student-info p {
+            color: #333;
+        }
+        
+        .letter-content {
+            position: relative;
+            z-index: 2;
+            padding: 50px;
+            color: #333;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: calc(1694px - 100px); /* 减去上下边距 */
+        }
+        
+        /* 覆盖录取通知书标题的默认h2样式 */
+        .letter-content h2 {
+            color: #8B4513 !important;
+            text-shadow: none !important;
+            font-weight: bold;
+        }
+        
+        .signature-section {
+            border-top: 2px solid #8B4513;
+            padding-top: 30px;
+            position: relative;
+            z-index: 2;
+            grid-column: 1 / -1;
+        }
+        
+        .signature-section::before {
+            content: '✦';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: #8B4513;
+            padding: 0 10px;
+            font-size: 0.9rem;
+            z-index: 3;
+        }
+        
+        .signature-item p {
+            color: #333;
+        }
+        
+        .signature-line {
+            background: #333;
+            height: 1px;
+        }
+        
+        .wave-border {
+            background-color: #8B4513 !important;
+        }
+        
+        .wave-border.top,
+        .wave-border.bottom {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #8B4513 0px,
+                #8B4513 3px,
+                transparent 3px,
+                transparent 6px
+            ) !important;
+        }
+        
+        .wave-border.left,
+        .wave-border.right {
+            background-image: repeating-linear-gradient(
+                0deg,
+                #8B4513 0px,
+                #8B4513 3px,
+                transparent 3px,
+                transparent 6px
+            ) !important;
+        }
+        
+        /* 移动端自适应 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+            
+            .logo-section {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+            
+            .university-info h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-section {
+                width: 100%;
+            }
+            
+            .admission-letter {
+                border-width: 2px;
+                margin: 10px;
+            }
+            
+            .letter-content {
+                padding: 20px;
+            }
+            
+            .letter-title {
+                font-size: 1.5rem;
+            }
+            
+            .student-info {
+                margin: 15px 0;
+                padding: 15px;
+            }
+            
+            .signature-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .signature-item {
+                margin-bottom: 20px;
+            }
+            
+            .form-section, .preview-section {
+                padding: 20px;
+            }
+            
+            .admission-form {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+            
+            .admission-letter {
+                padding: 20px;
+                font-size: 14px;
+            }
+            
+            .letter-content {
+                grid-template-columns: 1fr !important; /* 移动设备上强制单列 */
+                gap: 20px;
+            }
+            
+            .signature-section {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            /* 减少粒子数量，提高移动设备性能 */
+            .particle {
+                animation-duration: 20s;
+            }
+            
+            #particles-js {
+                opacity: 0.6;
+            }
+            
+            .scanlines {
+                opacity: 0.5;
+                animation-duration: 10s;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .university-info h1 {
+                font-size: 1.5rem;
+            }
+            
+            .english-name, .website {
+                font-size: 0.9rem;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .form-section, .preview-section {
+                padding: 15px;
+            }
+            
+            .form-group label {
+                font-size: 14px;
+            }
+            
+            .admission-letter {
+                padding: 15px;
+                font-size: 12px;
+            }
+            
+            .letter-title {
+                font-size: 1.5rem;
+            }
+            
+            /* 进一步减少粒子效果，提升性能 */
+            #particles-js {
+                opacity: 0.4;
+            }
+            
+            .scanlines {
+                opacity: 0.3;
+            }
+        }
+        
+        /* 横屏模式优化 */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header {
+                padding: 15px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .university-info h1 {
+                font-size: 1.4rem;
+                margin-bottom: 5px;
+            }
+            
+            .english-name, .website {
+                font-size: 0.8rem;
+                margin-bottom: 5px;
+            }
+            
+            .form-section, .preview-section {
+                padding: 15px;
+            }
+            
+            .form-group {
+                margin-bottom: 10px;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            
+            .admission-letter {
+                padding: 15px;
+                font-size: 12px;
+            }
+        }
+        
+        /* 页面元素延迟动画 */
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 页面加载后延迟显示元素 */
+        .page-loaded .header,
+        .page-loaded .form-section,
+        .page-loaded .preview-section {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .page-loaded .header { animation-delay: 0.1s; }
+        .page-loaded .form-section { animation-delay: 0.2s; }
+        .page-loaded .preview-section { animation-delay: 0.3s; }
+        
+        /* 页面加载遮罩 */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: #fff;
+        }
+        
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: url('images/favicon.ico') no-repeat center;
+            background-size: contain;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .loading-text {
+            font-size: 24px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: glowText 2s infinite alternate;
+        }
+        
+        @keyframes glowText {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 15px rgba(0, 255, 255, 1), 
+                            0 0 25px rgba(0, 255, 255, 0.5);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5));
+            }
+            100% {
+                filter: drop-shadow(0 0 15px rgba(0, 255, 255, 1));
+            }
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+            animation: loadingScan 1.5s infinite;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ffff, #0096ff);
+            border-radius: 2px;
+            transition: width 1.5s ease;
+        }
+        
+        @keyframes loadingScan {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* 自定义滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.8);
+        }
+        
+        /* Firefox 滚动条样式 */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 255, 255, 0.5) rgba(15, 23, 42, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面加载遮罩 -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo"></div>
+            <div class="loading-text">移动大学录取通知书生成系统</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 动态粒子背景 -->
+    <div id="particles-js"></div>
+    <!-- 网格背景 -->
+    <div class="grid"></div>
+    <!-- 扫描线效果 -->
+    <div class="scanlines"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <img src="images/favicon.ico" alt="移动大学校徽" class="logo">
+                <div class="university-info">
+                    <h1>移动大学</h1>
+                    <p class="english-name">University of Move</p>
+                    <p class="website">www.mv.edu.kg</p>
+                </div>
+            </div>
+            <div class="nav-section">
+                <a href="/select" class="nav-link">📋 查询录取通知书</a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <h2>录取通知书信息填写</h2>
+                <form id="admissionForm" class="admission-form">
+                    <div class="form-group">
+                        <label for="studentName">学生姓名 *</label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentNameEn">英文姓名 *</label>
+                        <input type="text" id="studentNameEn" name="studentNameEn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idNumber">身份证号/护照号 *</label>
+                        <input type="text" id="idNumber" name="idNumber" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">录取专业 *</label>
+                        <select id="major" name="major" required>
+                            <option value="">请选择专业</option>
+                            <option value="计算机科学与技术">计算机科学与技术</option>
+                            <option value="通信工程">通信工程</option>
+                            <option value="电子信息工程">电子信息工程</option>
+                            <option value="网络工程">网络工程</option>
+                            <option value="软件工程">软件工程</option>
+                            <option value="数据科学与大数据技术">数据科学与大数据技术</option>
+                            <option value="人工智能">人工智能</option>
+                            <option value="信息安全">信息安全</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">学历类型 *</label>
+                        <select id="education" name="education" required>
+                            <option value="">请选择学历</option>
+                            <option value="本科生">本科生</option>
+                            <option value="研究生">研究生</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="degree">学位类型 *</label>
+                        <select id="degree" name="degree" required>
+                            <option value="">请选择学位类型</option>
+                            <option value="⁡">无</option>
+                            <option value="学士">学士 (Bachelor's Degree)</option>
+                            <option value="硕士">硕士 (Master's Degree)</option>
+                            <option value="博士">博士 (Doctoral Degree)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admissionYear">入学年份 *</label>
+                        <select id="admissionYear" name="admissionYear" required>
+                            <option value="">请选择年份</option>
+                            <option value="2021">2021年</option>
+                            <option value="2022">2022年</option>
+                            <option value="2023">2023年</option>
+                            <option value="2024">2024年</option>
+                            <option value="2025">2025年</option>
+                            <option value="2026">2026年</option>
+                            <option value="2027">2027年</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semester">入学学期 *</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">请选择学期</option>
+                            <option value="春季学期">春季学期 (Spring Semester)</option>
+                            <option value="秋季学期">秋季学期 (Fall Semester)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDate">录取通知书发出日期 *</label>
+                        <input type="date" id="issueDate" name="issueDate" required>
+                        <small>请选择录取通知书的发出日期</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="previewBtn" class="btn btn-secondary">预览通知书</button>
+                        <button type="button" id="generateBtn" class="btn btn-primary">生成通知书</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <h2>录取通知书预览</h2>
+                <div id="admissionLetter" class="admission-letter">
+                    <!-- 录取通知书内容将在这里生成 -->
+                </div>
+                <div class="preview-actions">
+                    <button type="button" id="downloadBtn" class="btn btn-success">下载图片</button>
+                    <button type="button" id="printBtn" class="btn btn-info">打印</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/html2canvas.min.js"></script>
+    <script>
+        // 动态粒子生成 - 移动端优化版本
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles-js');
+            
+            // 根据设备性能调整粒子数量
+            let particleCount = 100;
+            
+            // 检测是否为移动设备
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+            
+            if (isMobile) {
+                // 移动设备上减少粒子数量
+                particleCount = window.innerWidth <= 480 ? 20 : 40;
+            }
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // 随机大小
+                const size = isMobile ? Math.random() * 2 + 1 : Math.random() * 4 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // 随机位置
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 10;
+                const duration = isMobile ? Math.random() * 10 + 20 : Math.random() * 15 + 10;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // 随机不透明度
+                particle.style.opacity = isMobile ? Math.random() * 0.3 + 0.1 : Math.random() * 0.5 + 0.2;
+                
+                // 随机颜色（青色和蓝色系）
+                const hue = Math.random() * 60 + 170; // 170-230 青蓝色系
+                particle.style.backgroundColor = `hsla(${hue}, 100%, 70%, ${particle.style.opacity})`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // 鼠标移动时创建粒子轨迹 - 移动端优化版本
+        let mouseX = 0;
+        let mouseY = 0;
+        let particleCount = 0;
+        let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        
+        // 只在非移动设备上创建鼠标轨迹效果
+        if (!isMobile) {
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // 限制粒子数量，避免性能问题
+                if (particleCount > 10) return;
+                
+                if (Math.random() > 0.9) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    particle.style.position = 'fixed';
+                    particle.style.left = `${mouseX}px`;
+                    particle.style.top = `${mouseY}px`;
+                    particle.style.width = '3px';
+                    particle.style.height = '3px';
+                    particle.style.opacity = '0.8';
+                    particle.style.backgroundColor = 'rgba(0, 255, 255, 0.8)';
+                    particle.style.animation = 'none';
+                    particle.style.transition = 'transform 2s, opacity 2s';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '5';
+                    
+                    document.getElementById('particles-js').appendChild(particle);
+                    particleCount++;
+                    
+                    // 动画完成后移除粒子
+                    setTimeout(() => {
+                        particle.style.transform = `translateY(${Math.random() * 100 - 50}px) translateX(${Math.random() * 100 - 50}px)`;
+                        particle.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            particle.remove();
+                            particleCount--;
+                        }, 2000);
+                    }, 100);
+                }
+            });
+        }
+        
+        // 按钮点击波纹效果
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('div');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.position = 'absolute';
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.style.width = `${size}px`;
+                    ripple.style.height = `${size}px`;
+                    ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.transition = 'transform 0.6s, opacity 0.6s';
+                    ripple.style.pointerEvents = 'none';
+                    ripple.style.zIndex = '1';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.style.transform = 'scale(1)';
+                        ripple.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 600);
+                    }, 10);
+                });
+            });
+        }
+        
+        // 输入框聚焦效果
+        function addInputEffects() {
+            const inputs = document.querySelectorAll('input, select');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    const formGroup = this.closest('.form-group');
+                    if (formGroup) {
+                        formGroup.style.transform = 'translateY(-2px)';
+                        formGroup.style.transition = 'transform 0.3s ease';
+                    }
+                    
+                    // 添加发光效果
+                    this.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.3), 0 0 30px rgba(0, 255, 255, 0.1) inset';
+                });
+                
+                input.addEventListener('blur', function() {
+                    const formGroup = this.closest('.form-group');
+                    if (formGroup) {
+                        formGroup.style.transform = 'translateY(0)';
+                    }
+                    
+                    // 移除发光效果
+                    this.style.boxShadow = '';
+                });
+                
+                // 输入时的波纹效果
+                input.addEventListener('keydown', function(e) {
+                    if (e.key.length === 1) {
+                        const ripple = document.createElement('div');
+                        const rect = this.getBoundingClientRect();
+                        ripple.style.position = 'fixed';
+                        ripple.style.left = `${rect.left + 15}px`;
+                        ripple.style.top = `${rect.top + rect.height / 2}px`;
+                        ripple.style.width = '5px';
+                        ripple.style.height = '5px';
+                        ripple.style.backgroundColor = 'rgba(0, 255, 255, 0.8)';
+                        ripple.style.borderRadius = '50%';
+                        ripple.style.pointerEvents = 'none';
+                        ripple.style.transform = 'translate(-50%, -50%)';
+                        ripple.style.transition = 'transform 1s, opacity 1s';
+                        ripple.style.zIndex = '1000';
+                        
+                        document.body.appendChild(ripple);
+                        
+                        setTimeout(() => {
+                            ripple.style.transform = 'translate(-50%, -50%) scale(20)';
+                            ripple.style.opacity = '0';
+                            
+                            setTimeout(() => {
+                                ripple.remove();
+                            }, 1000);
+                        }, 10);
+                    }
+                });
+            });
+        }
+        
+        // 页面加载时初始化
+        window.addEventListener('load', function() {
+            // 模拟加载进度
+            const loadingProgress = document.querySelector('.loading-progress');
+            loadingProgress.style.width = '100%';
+            
+            // 页面加载完成后隐藏加载屏幕
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.style.opacity = '0';
+                
+                // 创建粒子
+                createParticles();
+                
+                // 添加交互效果
+                addRippleEffect();
+                addInputEffects();
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    document.body.classList.add('page-loaded');
+                }, 1000);
+            }, 1500);
+        });
+        
+        // 设备检测 - 只允许电脑端访问
+        document.addEventListener('DOMContentLoaded', function() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isTablet = /iPad|Android/i.test(navigator.userAgent) && window.innerWidth > 768 && window.innerWidth < 1024;
+            
+            if (isMobile || isTablet) {
+                // 显示提示并重定向
+                const message = document.createElement('div');
+                message.style.backgroundColor = 'rgba(255, 59, 48, 0.9)';
+                message.style.color = 'white';
+                message.style.padding = '20px';
+                message.style.textAlign = 'center';
+                message.style.fontSize = '18px';
+                message.style.position = 'fixed';
+                message.style.top = '50%';
+                message.style.left = '50%';
+                message.style.transform = 'translate(-50%, -50%)';
+                message.style.width = '80%';
+                message.style.maxWidth = '400px';
+                message.style.zIndex = '9999';
+                message.style.borderRadius = '10px';
+                message.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+                message.style.lineHeight = '1.5';
+                message.textContent = '通知书生成系统不支持非计算机端访问，请使用电脑登录。';
+                
+                document.body.appendChild(message);
+                
+                // 3秒后重定向到登录页面
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 3000);
+                
+                return;
+            }
+        });
+        
+        // 加载原始脚本
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

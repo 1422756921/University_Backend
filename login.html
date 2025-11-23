@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>移动大学校务管理系统 - 登录</title>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 动态粒子背景 */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 扫描线动画 */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 255, 0.03) 51%,
+                transparent 52%
+            );
+            background-size: 100% 4px;
+            animation: scanlines 8s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        @keyframes scanlines {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 10px;
+            }
+        }
+        
+        /* 网格背景 */
+        .grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .login-container {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 
+                        0 0 30px rgba(0, 255, 255, 0.1) inset,
+                        0 0 60px rgba(0, 255, 255, 0.05) inset;
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 1s ease-out;
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        
+        .login-container:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.4), 
+                        0 0 40px rgba(0, 255, 255, 0.15) inset,
+                        0 0 80px rgba(0, 255, 255, 0.08) inset;
+        }
+        
+        /* 登录容器边角装饰 */
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 22px;
+            z-index: -1;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) scale(0.9) rotateX(5deg);
+            }
+            80% {
+                transform: perspective(1000px) scale(1.02) rotateX(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) scale(1) rotateX(2deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.8), 
+                           0 0 30px rgba(0, 255, 255, 0.4) inset;
+            }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: url('images/favicon.ico') no-repeat center;
+            background-size: contain;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
+            animation: pulse 2s infinite alternate;
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 28px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            position: relative;
+            animation: glowText 2s infinite alternate;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+            animation: scanLine 3s infinite;
+        }
+
+        @keyframes glowText {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 15px rgba(0, 255, 255, 1), 
+                            0 0 25px rgba(0, 255, 255, 0.5);
+            }
+        }
+        
+        @keyframes scanLine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .subtitle::before, .subtitle::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(0, 255, 255, 0.7);
+        }
+        
+        .subtitle::before {
+            left: -25px;
+        }
+        
+        .subtitle::after {
+            right: -25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        label::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
+            transition: width 0.3s ease;
+        }
+        
+        .form-group:hover label::after {
+            width: 100%;
+        }
+
+        .input-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .input-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+        
+        .input-wrapper:hover::before {
+            left: 100%;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 18px 14px 45px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        input[type="text"]::placeholder,
+        input[type="password"]::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* 输入框前图标 */
+        .input-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            z-index: 2;
+        }
+        
+        .username-wrapper::after {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%2300ffff" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>') center/contain no-repeat;
+        }
+        
+        .password-wrapper::after {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%2300ffff" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>') center/contain no-repeat;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: rgba(0, 255, 255, 0.7);
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), 
+                        0 0 30px rgba(0, 255, 255, 0.1) inset;
+        }
+        
+        /* 输入框底部发光线条 */
+        input[type="text"]::-webkit-slider-track,
+        input[type="password"]::-webkit-slider-track {
+            display: none;
+        }
+        
+        input[type="text"]::-moz-range-track,
+        input[type="password"]::-moz-range-track {
+            display: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2) 0%, rgba(0, 150, 255, 0.2) 100%);
+            color: #fff;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), 
+                        0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+        
+        /* 按钮内部流动效果 */
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+        
+        .login-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* 按钮边框发光效果 */
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #0096ff, #00ffff);
+            border-radius: 12px;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: rotate 2s linear infinite;
+        }
+        
+        .login-btn:hover::after {
+            opacity: 1;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.3) 0%, rgba(0, 150, 255, 0.3) 100%);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5), 
+                        0 7px 20px rgba(0, 0, 0, 0.3);
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 
+                        0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 20px;
+            font-size: 14px;
+            display: none;
+            padding: 10px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 107, 107, 0.1);
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.5), transparent);
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .login-container {
+                padding: 30px 20px;
+                width: 100%;
+                max-width: 100%;
+                transform: none;
+                border-radius: 15px;
+            }
+            
+            .login-container:hover {
+                transform: translateY(-3px);
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 13px;
+                margin-bottom: 25px;
+            }
+            
+            .subtitle::before {
+                left: -15px;
+            }
+            
+            .subtitle::after {
+                right: -15px;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            label {
+                font-size: 13px;
+            }
+            
+            input[type="text"],
+            input[type="password"] {
+                padding: 12px 15px 12px 40px;
+                font-size: 16px; /* 防止iOS缩放 */
+            }
+            
+            .login-btn {
+                padding: 14px;
+                font-size: 16px; /* 防止iOS缩放 */
+            }
+            
+            .footer {
+                font-size: 11px;
+                margin-top: 25px;
+            }
+            
+            /* 减少粒子数量，提高移动设备性能 */
+            .particle {
+                animation-duration: 20s;
+            }
+            
+            #particles-js {
+                opacity: 0.6; /* 降低背景粒子透明度 */
+            }
+            
+            /* 调整扫描线效果 */
+            .scanlines {
+                opacity: 0.5;
+                animation-duration: 10s;
+            }
+        }
+        
+        /* 小屏幕手机优化 */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px 15px;
+                border-radius: 12px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 15px;
+            }
+            
+            /* 优化输入框在小屏幕上的显示 */
+            .username-wrapper::after,
+            .password-wrapper::after {
+                left: 12px;
+                width: 18px;
+                height: 18px;
+            }
+            
+            input[type="text"],
+            input[type="password"] {
+                padding: 12px 12px 12px 35px;
+            }
+            
+            /* 调整按钮在非常小的屏幕上的样式 */
+            .login-btn {
+                padding: 12px;
+                font-size: 15px;
+                letter-spacing: 0.5px;
+            }
+            
+            /* 进一步减少粒子效果，提升性能 */
+            #particles-js {
+                opacity: 0.4;
+            }
+            
+            .scanlines {
+                opacity: 0.3;
+            }
+            
+            /* 简化一些动画效果 */
+            .login-container::before {
+                animation: none;
+                box-shadow: none;
+            }
+            
+            .login-container {
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        /* 横屏模式优化 */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .login-container {
+                padding: 20px;
+                max-width: 90%;
+            }
+            
+            .logo {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .login-btn {
+                padding: 10px;
+            }
+            
+            .footer {
+                margin-top: 15px;
+                font-size: 10px;
+            }
+        }
+    </style>
+<script src="https://cdn.jsdmirror.com/npm/jsencrypt@3.3.2/bin/jsencrypt.min.js"></script>
+</head>
+<body>
+    <!-- 页面加载遮罩 -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo"></div>
+            <div class="loading-text">移动大学校务管理系统</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        /* 加载屏幕样式 */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: #fff;
+        }
+        
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: url('images/favicon.ico') no-repeat center;
+            background-size: contain;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .loading-text {
+            font-size: 24px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: glowText 2s infinite alternate;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+            animation: loadingScan 1.5s infinite;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ffff, #0096ff);
+            border-radius: 2px;
+            transition: width 1.5s ease;
+        }
+        
+        @keyframes loadingScan {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* 页面加载动画 */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 页面元素延迟动画 */
+        .login-container > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .page-loaded .login-container > * {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .login-container > *:nth-child(1) { animation-delay: 0.1s; }
+        .login-container > *:nth-child(2) { animation-delay: 0.2s; }
+        .login-container > *:nth-child(3) { animation-delay: 0.3s; }
+        .login-container > *:nth-child(4) { animation-delay: 0.4s; }
+        .login-container > *:nth-child(5) { animation-delay: 0.5s; }
+        .login-container > *:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+    <!-- 动态粒子背景 -->
+    <div id="particles-js"></div>
+    <!-- 网格背景 -->
+    <div class="grid"></div>
+    <!-- 扫描线效果 -->
+    <div class="scanlines"></div>
+    
+    <div class="login-container">
+        <div class="logo"></div>
+        <h1>系统登录</h1>
+        <p class="subtitle">移动大学校务管理系统</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <div class="input-wrapper username-wrapper">
+                    <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密码</label>
+                <div class="input-wrapper password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn">登录</button>
+            
+            <div class="error-message" id="errorMessage">
+                用户名或密码错误，请重试
+            </div>
+        </form>
+        
+        <div class="footer">
+            © 2025 移动大学校务管理系统
+        </div>
+    </div>
+
+    <script>
+        // 动态粒子生成 - 移动端优化版本
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles-js');
+            
+            // 根据设备性能调整粒子数量
+            let particleCount = 100;
+            
+            // 检测是否为移动设备
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+            
+            if (isMobile) {
+                // 移动设备上减少粒子数量
+                particleCount = window.innerWidth <= 480 ? 20 : 40;
+            }
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // 随机大小
+                const size = isMobile ? Math.random() * 2 + 1 : Math.random() * 4 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // 随机位置
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 10;
+                const duration = isMobile ? Math.random() * 10 + 20 : Math.random() * 15 + 10;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // 随机不透明度
+                particle.style.opacity = isMobile ? Math.random() * 0.3 + 0.1 : Math.random() * 0.5 + 0.2;
+                
+                // 随机颜色（青色和蓝色系）
+                const hue = Math.random() * 60 + 170; // 170-230 青蓝色系
+                particle.style.backgroundColor = `hsla(${hue}, 100%, 70%, ${particle.style.opacity})`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // 页面加载时创建粒子和初始化动画
+        window.addEventListener('load', function() {
+            // 模拟加载进度
+            const loadingProgress = document.querySelector('.loading-progress');
+            loadingProgress.style.width = '100%';
+            
+            // 页面加载完成后隐藏加载屏幕
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.style.opacity = '0';
+                
+                // 创建粒子
+                createParticles();
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    document.body.classList.add('page-loaded');
+                }, 1000);
+            }, 1500);
+        });
+        
+        // 鼠标移动时创建粒子轨迹 - 移动端优化版本
+        let mouseX = 0;
+        let mouseY = 0;
+        let particleCount = 0;
+        let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        
+        // 只在非移动设备上创建鼠标轨迹效果
+        if (!isMobile) {
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // 限制粒子数量，避免性能问题
+                if (particleCount > 10) return;
+                
+                if (Math.random() > 0.9) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    particle.style.left = `${mouseX}px`;
+                    particle.style.top = `${mouseY}px`;
+                    particle.style.width = '3px';
+                    particle.style.height = '3px';
+                    particle.style.opacity = '0.8';
+                    particle.style.backgroundColor = 'rgba(0, 255, 255, 0.8)';
+                    particle.style.animation = 'none';
+                    particle.style.transition = 'transform 2s, opacity 2s';
+                    
+                    document.getElementById('particles-js').appendChild(particle);
+                    particleCount++;
+                    
+                    // 动画完成后移除粒子
+                    setTimeout(() => {
+                        particle.style.transform = `translateY(${Math.random() * 100 - 50}px) translateX(${Math.random() * 100 - 50}px)`;
+                        particle.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            particle.remove();
+                            particleCount--;
+                        }, 2000);
+                    }, 100);
+                }
+            });
+        }
+        
+        // 输入框聚焦效果
+        const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+        
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                const wrapper = this.closest('.input-wrapper');
+                wrapper.style.transform = 'scale(1.02)';
+                wrapper.style.boxShadow = '0 0 20px rgba(0, 255, 255, 0.5)';
+            });
+            
+            input.addEventListener('blur', function() {
+                const wrapper = this.closest('.input-wrapper');
+                wrapper.style.transform = 'scale(1)';
+                wrapper.style.boxShadow = '';
+            });
+            
+            // 输入时的波纹效果
+            input.addEventListener('keydown', function(e) {
+                if (e.key.length === 1) {
+                    const ripple = document.createElement('div');
+                    const rect = this.getBoundingClientRect();
+                    ripple.style.position = 'fixed';
+                    ripple.style.left = `${rect.left + 15}px`;
+                    ripple.style.top = `${rect.top + rect.height / 2}px`;
+                    ripple.style.width = '5px';
+                    ripple.style.height = '5px';
+                    ripple.style.backgroundColor = 'rgba(0, 255, 255, 0.8)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.pointerEvents = 'none';
+                    ripple.style.transform = 'translate(-50%, -50%)';
+                    ripple.style.transition = 'transform 1s, opacity 1s';
+                    ripple.style.zIndex = '1000';
+                    
+                    document.body.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.style.transform = 'translate(-50%, -50%) scale(20)';
+                        ripple.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 1000);
+                    }, 10);
+                }
+            });
+        });
+        
+        // 按钮点击波纹效果
+        const loginBtn = document.querySelector('.login-btn');
+        
+        loginBtn.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.position = 'absolute';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.transition = 'transform 0.6s, opacity 0.6s';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '1';
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.style.transform = 'scale(1)';
+                ripple.style.opacity = '0';
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }, 10);
+        });
+        
+        // 公钥缓存变量
+        let publicKey = null;
+        let publicKeyPromise = null;
+
+        // 获取公钥的函数
+        function getPublicKey() {
+            // 如果已经有公钥，直接返回
+            if (publicKey) {
+                return Promise.resolve(publicKey);
+            }
+            
+            // 如果正在获取公钥，返回同一个Promise
+            if (publicKeyPromise) {
+                return publicKeyPromise;
+            }
+            
+            // 创建新的Promise获取公钥
+            publicKeyPromise = fetch('/api/public-key')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.publicKey) {
+                        publicKey = data.publicKey;
+                        return publicKey;
+                    } else {
+                        throw new Error('获取公钥失败');
+                    }
+                })
+                .catch(error => {
+                    console.error('获取公钥错误:', error);
+                    throw error;
+                });
+            
+            return publicKeyPromise;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            try {
+                // 获取公钥
+                const publicKeyStr = await getPublicKey();
+                
+                // 使用RSA公钥加密
+                const encrypt = new JSEncrypt();
+                encrypt.setPublicKey(publicKeyStr);
+                
+                const encryptedUsername = encrypt.encrypt(username);
+                const encryptedPassword = encrypt.encrypt(password);
+                
+                if (!encryptedUsername || !encryptedPassword) {
+                    errorMessage.textContent = '加密失败，请重试';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // 发送到服务器验证
+                fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    username: encryptedUsername,
+                    password: encryptedPassword
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                    
+                    // 检测是否为电脑端
+                    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                    const isTablet = /iPad|Android/i.test(navigator.userAgent) && window.innerWidth > 768 && window.innerWidth < 1024;
+                    
+                    if (isMobile || isTablet) {
+                        // 显示非电脑端不支持的消息
+                        errorMessage.textContent = '通知书生成系统不支持非计算机端登录，请使用电脑访问。';
+                        errorMessage.style.display = 'block';
+                        
+                        // 3秒后清除消息
+                        setTimeout(() => {
+                            errorMessage.style.display = 'none';
+                        }, 3000);
+                        
+                        return;
+                    }
+                    
+                    // 生成会话token
+                    const sessionToken = btoa(Date.now() + '_' + Math.random());
+                    localStorage.setItem('sessionToken', sessionToken);
+                    localStorage.setItem('loginTime', Date.now());
+                    
+                    // 设置cookie供服务器验证
+                    document.cookie = 'sessionToken=' + sessionToken + '; path=/';
+                    
+                    // 跳转到主页面
+                    window.location.href = '/main';
+                    
+                } else {
+                    errorMessage.textContent = data.message || '用户名或密码错误';
+                    errorMessage.style.display = 'block';
+                    // 清空输入框
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                }
+            })
+                .catch(error => {
+                    console.error('登录请求错误:', error);
+                    errorMessage.textContent = '网络错误，请重试';
+                    errorMessage.style.display = 'block';
+                });
+            } catch (error) {
+                console.error('登录处理错误:', error);
+                errorMessage.textContent = '登录处理失败，请重试';
+                errorMessage.style.display = 'block';
+            }
+        });
+        
+        // 页面加载时检测设备类型
+        document.addEventListener('DOMContentLoaded', function() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isTablet = /iPad|Android/i.test(navigator.userAgent) && window.innerWidth > 768 && window.innerWidth < 1024;
+            
+            if (isMobile || isTablet) {
+                // 在页面上添加提示
+                const deviceWarning = document.createElement('div');
+                deviceWarning.style.backgroundColor = 'rgba(255, 59, 48, 0.9)';
+                deviceWarning.style.color = 'white';
+                deviceWarning.style.padding = '10px';
+                deviceWarning.style.textAlign = 'center';
+                deviceWarning.style.fontSize = '14px';
+                deviceWarning.style.position = 'fixed';
+                deviceWarning.style.top = '0';
+                deviceWarning.style.left = '0';
+                deviceWarning.style.width = '100%';
+                deviceWarning.style.zIndex = '1000';
+                deviceWarning.textContent = '通知书生成系统不支持非计算机端登录，请使用电脑访问。';
+                
+                document.body.insertBefore(deviceWarning, document.body.firstChild);
+            }
+        });
+
+        // 检查是否已经登录
+        window.addEventListener('load', function() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            const loginTime = localStorage.getItem('loginTime');
+            
+            // 检查会话是否有效（24小时内）
+            if (sessionToken && loginTime) {
+                const currentTime = Date.now();
+                const timeDiff = currentTime - parseInt(loginTime);
+                const hoursDiff = timeDiff / (1000 * 60 * 60);
+                
+                if (hoursDiff < 24) {
+                    // 会话仍然有效，跳转到主页面
+                    window.location.href = '/main';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

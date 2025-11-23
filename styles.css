@@ -1,0 +1,716 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: url('images/banner.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #2c3e50;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(1px);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-section {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    color: #8b4513;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid #8b4513;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.nav-link:hover {
+    background: #8b4513;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 11;
+}
+
+.university-info h1 {
+    color: #8b4513;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.english-name {
+    color: #666;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 5px;
+}
+
+.website {
+    color: #8b4513;
+    font-size: 0.9rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section, .preview-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-section h2, .preview-section h2 {
+    color: #8b4513;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.admission-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #8b4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.form-group input[readonly] {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #a0522d 0%, #8b4513 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(109, 76, 65, 0.3);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #6d4c41 0%, #8d6e63 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(109, 76, 65, 0.4);
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #138496;
+    transform: translateY(-2px);
+}
+
+.preview-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* 录取通知书样式 */
+.admission-letter {
+    background: #ffffff;
+    border: 3px solid #8B4513;
+    border-radius: 8px;
+    padding: 0;
+    margin: 20px 0;
+    position: relative;
+    min-height: 600px;
+    box-shadow: 0 8px 32px rgba(139, 69, 19, 0.15), 
+                0 0 0 1px rgba(139, 69, 19, 0.05),
+                0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* 录取通知书装饰边框 */
+.admission-letter::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 录取通知书背景纹理 */
+.admission-letter::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+/* 简化的波浪边框 - 更适合html2canvas */
+.wave-border {
+    position: absolute;
+    background-color: #8B4513;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 顶部波浪边框 */
+.wave-border.top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #8B4513 0px,
+        #8B4513 3px,
+        transparent 3px,
+        transparent 6px
+    );
+    border-radius: 3px 3px 0 0;
+}
+
+/* 底部波浪边框 */
+.wave-border.bottom {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #8B4513 0px,
+        #8B4513 3px,
+        transparent 3px,
+        transparent 6px
+    );
+    border-radius: 0 0 3px 3px;
+}
+
+/* 左侧波浪边框 */
+.wave-border.left {
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    background-image: repeating-linear-gradient(
+        0deg,
+        #8B4513 0px,
+        #8B4513 3px,
+        transparent 3px,
+        transparent 6px
+    );
+    border-radius: 3px 0 0 3px;
+}
+
+/* 右侧波浪边框 */
+.wave-border.right {
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    background-image: repeating-linear-gradient(
+        0deg,
+        #8B4513 0px,
+        #8B4513 3px,
+        transparent 3px,
+        transparent 6px
+    );
+    border-radius: 0 3px 3px 0;
+}
+
+/* 内部装饰边框 - 移除，已在上面定义了 */
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #8B4513;
+    padding-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / -1;
+}
+
+/* 为标题添加装饰性花纹 */
+.letter-header::after {
+    content: '✦ ✦ ✦';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #8B4513;
+    padding: 0 15px;
+    font-size: 0.9rem;
+    z-index: 3;
+}
+
+.letter-logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+}
+
+.letter-title {
+    color: #8B4513;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: none;
+}
+
+.letter-subtitle {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 3;
+    padding: 50px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    color: #333;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.student-info {
+    background: #FAF6F0;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    border-left: 4px solid #8B4513;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+}
+
+/* 为学生信息框添加装饰角 */
+.student-info::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid #8B4513;
+    border-left: 2px solid #8B4513;
+    background: transparent;
+}
+
+.student-info::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid #8B4513;
+    border-right: 2px solid #8B4513;
+    background: transparent;
+}
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 2px solid #8B4513;
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / -1;
+}
+
+/* 为签名区域添加装饰 */
+.signature-section::before {
+    content: '✦';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #8B4513;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    z-index: 3;
+}
+
+.signature-item {
+    text-align: center;
+}
+
+.signature-line {
+    width: 150px;
+    height: 1px;
+    background: #333;
+    margin: 20px auto 10px;
+}
+
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 0.8rem;
+    color: rgba(139, 69, 19, 0.05);
+    font-weight: normal;
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* 二维码样式 */
+.qr-section {
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.qr-code {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #8B4513;
+    padding: 5px;
+    background: white;
+    margin: 0 auto;
+}
+
+.qr-text {
+    font-size: 0.8rem;
+    color: #8B4513;
+    margin-top: 5px;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .admission-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .logo-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .university-info h1 {
+        font-size: 2rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .preview-actions {
+        flex-direction: column;
+    }
+    
+    .admission-letter {
+        border-width: 2px;
+        margin: 10px;
+    }
+    
+    .letter-content {
+        padding: 20px;
+        grid-template-columns: 1fr; /* 移动设备上恢复为单列 */
+        gap: 20px;
+    }
+    
+    .admission-letter::before {
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        bottom: 5px;
+    }
+    
+    .wave-border.top,
+    .wave-border.bottom {
+        height: 4px;
+    }
+    
+    .wave-border.left,
+    .wave-border.right {
+        width: 4px;
+    }
+    
+    .student-info {
+        margin: 15px 0;
+        padding: 15px;
+    }
+    
+    .signature-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .signature-item {
+        margin-bottom: 20px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .admission-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px) {
+    .admission-form {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .header,
+    .form-section,
+    .preview-actions {
+        display: none;
+    }
+    
+    .preview-section {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+    }
+    
+    .admission-letter {
+        border: 4px solid #000;
+        box-shadow: none;
+        margin: 0;
+        page-break-inside: avoid;
+        background-image: none;
+        background: #ffffff;
+    }
+    
+    .letter-content {
+        grid-template-columns: 1fr 1fr !important; /* 打印时保持双列布局 */
+    }
+    
+    .admission-letter::before,
+    .admission-letter::after {
+        display: none;
+    }
+    
+    .wave-border {
+        background-color: #000 !important;
+        background-image: repeating-linear-gradient(
+            90deg,
+            #000 0px,
+            #000 2px,
+            transparent 2px,
+            transparent 4px
+        ) !important;
+    }
+    
+    .wave-border.left,
+    .wave-border.right {
+        background-image: repeating-linear-gradient(
+            0deg,
+            #000 0px,
+            #000 2px,
+            transparent 2px,
+            transparent 4px
+        ) !important;
+    }
+    
+    .letter-content {
+        color: #000 !important;
+    }
+}
+
+/* 二维码样式 */
+.qr-section {
+    text-align: center;
+    flex: 0 0 auto;
+    margin-left: 20px;
+}
+
+.qr-code {
+    display: block;
+    margin: 0 auto 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.qr-text {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .qr-section {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+}
